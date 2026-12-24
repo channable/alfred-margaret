@@ -91,7 +91,7 @@ blocks:
             - env_var: GHC_VERSION
               values: ["ghc96", "ghc98", "ghc910", "ghc912", "ghc914"]
           commands:
-            - nix-shell --argstr ghcVersion "$GHC_VERSION" --arg environment '"shell"' --run 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 && cabal v2-update && cabal v2-test alfred-margaret:test-suite'
+            - nix-shell --argstr ghcVersion "$GHC_VERSION" --arg environment '"shell"' --run 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 && cabal v2-update && cabal v2-test --enable-tests alfred-margaret:test-suite'
 
       epilogue:
         commands:
