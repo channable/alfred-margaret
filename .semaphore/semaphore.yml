@@ -33,10 +33,10 @@ blocks:
           # Restore any nix cache that we can find
           - cache restore nix-store-
           # Install Nix
-          - curl -o install-nix-2.24.12 https://releases.nixos.org/nix/nix-2.24.12/install
+          - curl -o install-nix-2.36.1 https://releases.nixos.org/nix/nix-2.36.1/install
           - sha256sum --check .semaphore/install-nix.sha256
 
-          - sh ./install-nix-2.24.12 --no-daemon
+          - sh ./install-nix-2.36.1 --no-daemon
           # Enable `nix-command` feature, which `nix build` needs to build
           - sudo mkdir /etc/nix
           - echo 'experimental-features = nix-command' | sudo tee -a /etc/nix/nix.conf
@@ -77,9 +77,9 @@ blocks:
           - sudo chown semaphore:semaphore /nix
           - cache restore nix-store-
           # Install Nix
-          - curl -o install-nix-2.24.12 https://releases.nixos.org/nix/nix-2.24.12/install
+          - curl -o install-nix-2.36.1 https://releases.nixos.org/nix/nix-2.36.1/install
           - sha256sum --check .semaphore/install-nix.sha256
-          - sh ./install-nix-2.24.12 --no-daemon
+          - sh ./install-nix-2.36.1 --no-daemon
           - sudo mkdir /etc/nix
           - echo 'experimental-features = nix-command' | sudo tee -a /etc/nix/nix.conf
           - source "$HOME/.nix-profile/etc/profile.d/nix.sh"
@@ -91,7 +91,7 @@ blocks:
             - env_var: GHC_VERSION
               values: ["ghc96", "ghc98", "ghc910", "ghc912", "ghc914"]
           commands:
-            - nix-shell --argstr ghcVersion "$GHC_VERSION" --arg environment '"shell"' --run 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 && cabal v2-update && cabal v2-test alfred-margaret:test-suite'
+            - nix-shell --argstr ghcVersion "$GHC_VERSION" --arg environment '"shell"' --run 'export LANG=C.UTF-8 LC_ALL=C.UTF-8 && cabal v2-update && cabal v2-test --enable-tests alfred-margaret:test-suite'
 
       epilogue:
         commands:
